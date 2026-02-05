@@ -33,10 +33,11 @@
             this.inicioToolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
             this.atrasToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.siguienteToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.comboBox1 = new System.Windows.Forms.ComboBox();
-            this.botonIr = new System.Windows.Forms.Button();
-            this.webBrowser1 = new System.Windows.Forms.WebBrowser();
+            this.addressBar = new System.Windows.Forms.ComboBox();
+            this.goButton = new System.Windows.Forms.Button();
+            this.webView = new Microsoft.Web.WebView2.WinForms.WebView2();
             this.menuStrip1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.webView)).BeginInit();
             this.SuspendLayout();
             // 
             // menuStrip1
@@ -63,61 +64,66 @@
             // inicioToolStripMenuItem1
             // 
             this.inicioToolStripMenuItem1.Name = "inicioToolStripMenuItem1";
-            this.inicioToolStripMenuItem1.Size = new System.Drawing.Size(224, 26);
+            this.inicioToolStripMenuItem1.Size = new System.Drawing.Size(154, 26);
             this.inicioToolStripMenuItem1.Text = "Inicio";
             this.inicioToolStripMenuItem1.Click += new System.EventHandler(this.inicioToolStripMenuItem1_Click);
             // 
             // atrasToolStripMenuItem
             // 
             this.atrasToolStripMenuItem.Name = "atrasToolStripMenuItem";
-            this.atrasToolStripMenuItem.Size = new System.Drawing.Size(224, 26);
+            this.atrasToolStripMenuItem.Size = new System.Drawing.Size(154, 26);
             this.atrasToolStripMenuItem.Text = "Atras";
             this.atrasToolStripMenuItem.Click += new System.EventHandler(this.atrasToolStripMenuItem_Click);
             // 
             // siguienteToolStripMenuItem
             // 
             this.siguienteToolStripMenuItem.Name = "siguienteToolStripMenuItem";
-            this.siguienteToolStripMenuItem.Size = new System.Drawing.Size(224, 26);
+            this.siguienteToolStripMenuItem.Size = new System.Drawing.Size(154, 26);
             this.siguienteToolStripMenuItem.Text = "Siguiente";
             this.siguienteToolStripMenuItem.Click += new System.EventHandler(this.siguienteToolStripMenuItem_Click);
             // 
-            // comboBox1
+            // addressBar
             // 
-            this.comboBox1.FormattingEnabled = true;
-            this.comboBox1.Items.AddRange(new object[] {
+            this.addressBar.FormattingEnabled = true;
+            this.addressBar.Items.AddRange(new object[] {
             "https://mail.google.com/mail/u/0/#inbox",
-            "https://www.google.com/"});
-            this.comboBox1.Location = new System.Drawing.Point(29, 52);
-            this.comboBox1.Name = "comboBox1";
-            this.comboBox1.Size = new System.Drawing.Size(819, 24);
-            this.comboBox1.TabIndex = 1;
+            "https://www.google.com/",
+            "https://www.umes.edu.gt"});
+            this.addressBar.Location = new System.Drawing.Point(29, 52);
+            this.addressBar.Name = "addressBar";
+            this.addressBar.Size = new System.Drawing.Size(819, 24);
+            this.addressBar.TabIndex = 1;
             // 
-            // botonIr
+            // goButton
             // 
-            this.botonIr.Location = new System.Drawing.Point(854, 52);
-            this.botonIr.Name = "botonIr";
-            this.botonIr.Size = new System.Drawing.Size(78, 22);
-            this.botonIr.TabIndex = 2;
-            this.botonIr.Text = "Ir";
-            this.botonIr.UseVisualStyleBackColor = true;
-            this.botonIr.Click += new System.EventHandler(this.botonIr_Click);
+            this.goButton.Location = new System.Drawing.Point(854, 49);
+            this.goButton.Name = "goButton";
+            this.goButton.Size = new System.Drawing.Size(78, 27);
+            this.goButton.TabIndex = 2;
+            this.goButton.Text = "Go!";
+            this.goButton.UseVisualStyleBackColor = true;
+            this.goButton.Click += new System.EventHandler(this.botonIr_Click);
             // 
-            // webBrowser1
+            // webView
             // 
-            this.webBrowser1.Location = new System.Drawing.Point(33, 93);
-            this.webBrowser1.MinimumSize = new System.Drawing.Size(20, 20);
-            this.webBrowser1.Name = "webBrowser1";
-            this.webBrowser1.Size = new System.Drawing.Size(898, 377);
-            this.webBrowser1.TabIndex = 3;
+            this.webView.AllowExternalDrop = true;
+            this.webView.CreationProperties = null;
+            this.webView.DefaultBackgroundColor = System.Drawing.Color.White;
+            this.webView.Location = new System.Drawing.Point(29, 103);
+            this.webView.Name = "webView";
+            this.webView.Size = new System.Drawing.Size(898, 372);
+            this.webView.Source = new System.Uri("https://www.microsoft.com", System.UriKind.Absolute);
+            this.webView.TabIndex = 3;
+            this.webView.ZoomFactor = 1D;
             // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(954, 544);
-            this.Controls.Add(this.webBrowser1);
-            this.Controls.Add(this.botonIr);
-            this.Controls.Add(this.comboBox1);
+            this.Controls.Add(this.webView);
+            this.Controls.Add(this.goButton);
+            this.Controls.Add(this.addressBar);
             this.Controls.Add(this.menuStrip1);
             this.MainMenuStrip = this.menuStrip1;
             this.Name = "Form1";
@@ -125,6 +131,7 @@
             this.Load += new System.EventHandler(this.Form1_Load);
             this.menuStrip1.ResumeLayout(false);
             this.menuStrip1.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.webView)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -137,9 +144,8 @@
         private System.Windows.Forms.ToolStripMenuItem inicioToolStripMenuItem1;
         private System.Windows.Forms.ToolStripMenuItem atrasToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem siguienteToolStripMenuItem;
-        private System.Windows.Forms.ComboBox comboBox1;
-        private System.Windows.Forms.Button botonIr;
-        private System.Windows.Forms.WebBrowser webBrowser1;
+        private System.Windows.Forms.ComboBox addressBar;
+        private System.Windows.Forms.Button goButton;
+        private Microsoft.Web.WebView2.WinForms.WebView2 webView;
     }
 }
-
